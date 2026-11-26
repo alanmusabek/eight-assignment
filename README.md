@@ -22,10 +22,7 @@ tasks are listed on the profile and marked on the task cards.
    npm run preview   # serve dist/ on http://127.0.0.1:4173 — test the PWA here
    ```
 
-**Live:** _add the deployed URL here_ (GitHub Pages serves the built `dist/` folder; the
-`.github/workflows/deploy.yml` workflow can build and deploy it once the Firebase keys are added as
-repository secrets, and the deployed domain is added to Firebase → Authentication → Authorized
-domains).
+**Live:** https://alanmusabek.github.io/eight-assignment/
 
 ---
 
@@ -141,27 +138,6 @@ pagination are still read from the URL with `filtersFromParams`.
 
 ---
 
-## PWA (unchanged from assignment 7)
-
-| File | Purpose |
-| --- | --- |
-| `public/manifest.json`, `public/icons/` | installable app (name, icons, `display: "standalone"`) |
-| `src/sw.js` + `vite.config.js` plugin | service worker with the built file list and a version per build |
-| `public/offline.html` | offline page with **Retry connection** |
-| `src/components/UpdateBanner.jsx` | registers the SW, "New version available → Update now" |
-| `src/components/CachedNotice.jsx` | "Offline copy: you are viewing saved data" |
-
-| Requests | Strategy |
-| --- | --- |
-| Page loads | app shell from cache → network → `offline.html` |
-| Built JS / CSS | shell cache → network |
-| Images, icons, Google Fonts | cache-first (`launchpad-static`, 60 entries) |
-| Public API (`dummyjson.com`) | network-first (`launchpad-api`, 30 entries), adds `X-From-Cache` |
-| POST, Firebase Auth, tokens | never cached |
-
-Tasks are stored in `localStorage`, so the task workspace (and the favorites) work offline.
-Redux thunks are plain promises, so they also run while offline — no special setting is needed
-(TanStack Query needed `networkMode: "always"` for this).
 
 ## Routes
 
